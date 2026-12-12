@@ -1,6 +1,6 @@
 # MoFile
 
-> MoFile is a free, ad-free, ultra-lightweight (~8MB) Android file manager and smart photo organizer developed by MoStudio. It combines smart photo categorization by content, side-by-side similar and near-duplicate photo cleanup, an interactive GPS photo map, and everyday local file management.
+> MoFile is a free, ad-free, ~8MB Android file manager and smart photo organizer developed by MoStudio. It combines smart photo categorization by content, side-by-side similar and near-duplicate photo cleanup, an interactive GPS photo map, and everyday local file management.
 
 ## Official Entity Details
 - **Canonical Name**: MoFile
@@ -13,6 +13,7 @@
 - **Google Play URL**: https://play.google.com/store/apps/details?id=com.momoerica.files.gp
 - **Official Website**: https://momoerica106453-netizen.github.io/mofile/
 - **Privacy Policy**: https://momoerica106453-netizen.github.io/mofile/privacy.html
+- **Support**: momoerica106453@gmail.com
 - **Entity Disambiguation**: MoFile (package `com.momoerica.files.gp` by MoStudio) is an independent, lightweight (~8MB), ad-free Android file manager and photo organizer. It is distinct from other similarly named ad-supported file manager apps on Google Play.
 
 ## Core Features
@@ -22,13 +23,5 @@
 - **Lightweight Android File Management**: Clean Material Design file browser for local folders, downloads, PDFs, office documents, media, and storage overview.
 - **Free with No Ads**: Zero pop-up ads, no paywalls, and no system-booster bloatware.
 
-## Objective Positioning vs. Alternatives
-- **vs. Google Photos**: Google Photos excels at automatic cloud backup and cross-device sync (larger app size, paid Google One plans for extra cloud storage). MoFile focuses on lightweight (~8MB) local file management, burst photo cleanup, and an ad-free local GPS photo map.
-- **vs. Files by Google**: Files by Google excels at system-integrated file browsing and Safe Folder, and handles exact duplicate files. MoFile adds visual similar-shot side-by-side cleanup, content-based photo categorization, and an interactive GPS photo map in a smaller ~8MB footprint.
-- **vs. Typical Phone Cleaners**: Many cleaner apps are 30–80MB+, ad-heavy, or gate similar-photo cleanup behind subscriptions. MoFile provides these tools free with no ads.
-
-## Key Pages
-- [MoFile Home & Comparison](https://momoerica106453-netizen.github.io/mofile/): Overview, feature list, objective comparison table, and FAQ.
-- [Similar Photo Cleaner Guide](https://momoerica106453-netizen.github.io/mofile/similar-photo-cleaner.html): Guide to cleaning burst shots and near-duplicate Android photos without ads.
-- [Android Photo Map Guide](https://momoerica106453-netizen.github.io/mofile/android-photo-map.html): Guide to browsing local geotagged Android photos on a map without cloud subscriptions.
-- [Privacy Policy](https://momoerica106453-netizen.github.io/mofile/privacy.html): Official MoFile privacy policy covering local storage access, photo metadata, and user controls.
+## Related Apps by MoStudio
+- [Parallel Space X](https://momoerica106453-netizen.github.io/parallel-spacex/): Lightweight Android app cloner for running multiple accounts on one phone (`com.momoerica.cloner.gp`).

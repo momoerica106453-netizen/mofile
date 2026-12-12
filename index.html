@@ -1,24 +1,412 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>MoFile – Lightweight (~8MB) Ad-Free Android File Manager, Photo Cleaner &amp; Photo Map</title>
-  <meta name="description" content="MoFile is a free, ad-free, ~8MB Android file manager and smart photo organizer. Categorize photos by content, clean similar &amp; near-duplicate shots side by side, explore an interactive GPS photo map, and manage local files." />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://momoerica106453-netizen.github.io/mofile/" />
 
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="MoFile – Lightweight Ad-Free Android File Manager &amp; Smart Photo Organizer" />
-  <meta property="og:description" content="Under 8MB, free, and ad-free. Smart photo categorization, similar photo cleanup, interactive GPS photo map, and clean Android file management." />
-  <meta property="og:url" content="https://momoerica106453-netizen.github.io/mofile/" />
-  <meta property="og:site_name" content="MoFile" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="MoFile – Lightweight Ad-Free Android File Manager &amp; Photo Cleaner" />
-  <meta name="twitter:description" content="~8MB, free, no ads. Clean similar photos, sort gallery by content, browse GPS photo map &amp; manage Android files." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-size='28' font-weight='bold'%3EM%3C/text%3E%3C/svg%3E" />
+  <meta name="description"
+        content="MoFile is a free, ad-free, ~8MB Android file manager and smart photo organizer. Categorize photos by content, clean similar &amp; near-duplicate shots side by side, explore an interactive GPS photo map, and manage local files.">
 
-  <!-- Structured Data (SoftwareApplication + FAQPage) for Search Engines & AI Crawlers -->
+  <meta name="keywords"
+        content="MoFile, lightweight file manager android, ad-free file manager, similar photo cleaner android, duplicate photo finder, android photo map, smart photo organizer">
+
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#087d83">
+  <link rel="canonical" href="https://momoerica106453-netizen.github.io/mofile/">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                   Roboto, Arial, sans-serif;
+      color: #102425;
+      background: #f6fbfa;
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1100px, calc(100% - 36px));
+      margin: auto;
+    }
+
+    /* NAV */
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(246,251,250,.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid #dfe9e7;
+    }
+
+    .nav {
+      min-height: 70px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 21px;
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    /* BUTTON */
+
+    .button {
+      display: inline-block;
+      padding: 13px 21px;
+      border-radius: 14px;
+      background: #102425;
+      color: white;
+      font-weight: 700;
+    }
+
+    .button-light {
+      background: white;
+      color: #102425;
+      border: 1px solid #dfe9e7;
+    }
+
+    /* HERO */
+
+    .hero {
+      padding: 100px 0 90px;
+      text-align: center;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 7px 13px;
+      border-radius: 100px;
+      background: #e4f3f0;
+      color: #3e6867;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 24px auto;
+      max-width: 850px;
+      font-size: clamp(48px, 8vw, 82px);
+      line-height: .98;
+      letter-spacing: -4px;
+    }
+
+    .green {
+      color: #087d83;
+    }
+
+    .hero p {
+      max-width: 690px;
+      margin: auto;
+      font-size: 20px;
+      color: #607170;
+    }
+
+    .hero-buttons {
+      margin-top: 32px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .benefits {
+      margin-top: 30px;
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
+      color: #667876;
+      font-size: 14px;
+    }
+
+    /* SECTIONS */
+
+    section {
+      padding: 80px 0;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: clamp(36px, 5vw, 55px);
+      line-height: 1.05;
+      letter-spacing: -2px;
+    }
+
+    .intro {
+      max-width: 700px;
+      margin-bottom: 40px;
+    }
+
+    .intro p {
+      color: #647676;
+      font-size: 18px;
+      margin: 0;
+    }
+
+    /* FEATURES */
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #dfe9e7;
+      border-radius: 22px;
+      padding: 28px;
+    }
+
+    .icon {
+      width: 45px;
+      height: 45px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: #e5f3f1;
+      margin-bottom: 20px;
+      font-size: 22px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+
+    .card p {
+      margin: 0;
+      color: #647676;
+    }
+
+    /* HOW */
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 18px;
+    }
+
+    .step {
+      min-height: 220px;
+      padding: 28px;
+      border-radius: 24px;
+      background: #102425;
+      color: white;
+    }
+
+    .number {
+      color: #b7dcd7;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+
+    .step h3 {
+      margin: 15px 0 8px;
+      font-size: 25px;
+    }
+
+    .step p {
+      color: #c6d6d4;
+      margin: 0;
+    }
+
+    /* USE CASE & FAQ */
+
+    .cases {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 15px;
+    }
+
+    .case {
+      background: white;
+      border: 1px solid #dfe9e7;
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    .case strong,
+    .case h3 {
+      display: block;
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #102425;
+    }
+
+    .case span,
+    .case p {
+      margin: 0;
+      color: #647676;
+      font-size: 14px;
+    }
+
+    /* COMPARISON */
+
+    .compare-box {
+      width: 100%;
+      overflow-x: auto;
+      background: white;
+      border: 1px solid #dfe9e7;
+      border-radius: 22px;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .compare-table th,
+    .compare-table td {
+      padding: 16px 18px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid #dfe9e7;
+      color: #647676;
+    }
+
+    .compare-table thead th {
+      background: #f6fbfa;
+      color: #102425;
+      font-weight: 700;
+    }
+
+    .compare-table thead th.col-main {
+      background: #e5f3f1;
+      color: #087d83;
+    }
+
+    .compare-table tbody td.col-main {
+      background: #fafdfc;
+      color: #102425;
+    }
+
+    .compare-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .compare-table td.dim {
+      font-weight: 700;
+      color: #102425;
+      width: 21%;
+    }
+
+    .table-note {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #71817f;
+    }
+
+    /* PRIVACY */
+
+    .privacy {
+      background: #102f30;
+      color: white;
+      border-radius: 30px;
+      padding: 50px;
+    }
+
+    .privacy p {
+      color: #c8d8d6;
+      max-width: 700px;
+    }
+
+    /* CTA */
+
+    .final {
+      text-align: center;
+    }
+
+    .final-box {
+      padding: 70px 25px;
+      border-radius: 32px;
+      background: linear-gradient(
+        135deg,
+        #d9f3ee,
+        #eff8bd
+      );
+    }
+
+    .final p {
+      color: #526665;
+      font-size: 18px;
+      margin-bottom: 28px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      border-top: 1px solid #dfe9e7;
+      padding: 30px 0;
+      color: #71817f;
+      font-size: 14px;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    @media(max-width:800px) {
+
+      .nav-links a:not(.button) {
+        display: none;
+      }
+
+      h1 {
+        letter-spacing: -2.5px;
+      }
+
+      .hero {
+        padding: 70px 0;
+      }
+
+      .features,
+      .steps,
+      .cases {
+        grid-template-columns: 1fr;
+      }
+
+      .privacy {
+        padding: 30px;
+      }
+    }
+  </style>
+
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -48,6 +436,13 @@
         "@type": "Organization",
         "name": "MoStudio",
         "url": "https://momoerica106453-netizen.github.io/mofile/"
+      },
+      "isRelatedTo": {
+        "@type": "SoftwareApplication",
+        "name": "Parallel Space X",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Android",
+        "url": "https://momoerica106453-netizen.github.io/parallel-spacex/"
       },
       "featureList": [
         "Smart Photo Categorization (People, Pets, Food, Documents)",
@@ -114,719 +509,628 @@
 }
   </script>
 
-  <style>
-:root {
-  --bg: #f8fafc;
-  --surface: #ffffff;
-  --surface-alt: #f1f5f9;
-  --text: #0f172a;
-  --muted: #475569;
-  --border: #e2e8f0;
-  --primary: #2563eb;
-  --primary-dark: #1d4ed8;
-  --primary-soft: #eff6ff;
-  --accent: #0f766e;
-  --accent-soft: #f0fdfa;
-  --radius: 14px;
-  --max-w: 1040px;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
-}
-a { color: var(--primary); text-decoration: none; }
-a:hover { text-decoration: underline; }
-.container { max-width: var(--max-w); margin: 0 auto; padding: 0 20px; }
-.container-narrow { max-width: 820px; margin: 0 auto; padding: 0 20px; }
-
-/* Header */
-header {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border);
-}
-.nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: 64px;
-}
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 800;
-  font-size: 1.15rem;
-  color: var(--text);
-}
-.brand:hover { text-decoration: none; }
-.brand-badge {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, #2563eb, #0ea5e9);
-  color: #fff;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 800;
-  font-size: 0.95rem;
-}
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  font-size: 0.94rem;
-  font-weight: 500;
-}
-.nav-links a { color: var(--muted); }
-.nav-links a:hover, .nav-links a.active { color: var(--text); text-decoration: none; }
-
-/* Buttons */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 12px 22px;
-  border-radius: 10px;
-  font-weight: 600;
-  font-size: 0.98rem;
-  transition: background 0.15s ease, transform 0.15s ease;
-}
-.btn-primary {
-  background: var(--primary);
-  color: #ffffff;
-}
-.btn-primary:hover {
-  background: var(--primary-dark);
-  color: #ffffff;
-  text-decoration: none;
-  transform: translateY(-1px);
-}
-.btn-secondary {
-  background: var(--surface);
-  color: var(--text);
-  border: 1px solid var(--border);
-}
-.btn-secondary:hover {
-  background: var(--surface-alt);
-  text-decoration: none;
-}
-.btn-sm { padding: 8px 14px; font-size: 0.88rem; }
-
-/* Hero */
-.hero {
-  padding: 64px 0 48px;
-  background: radial-gradient(circle at top right, #dbeafe 0%, transparent 45%), var(--bg);
-}
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: var(--primary-soft);
-  color: var(--primary-dark);
-  font-size: 0.85rem;
-  font-weight: 600;
-  margin-bottom: 18px;
-}
-.hero h1 {
-  margin: 0 0 16px;
-  font-size: clamp(2rem, 4.2vw, 3rem);
-  line-height: 1.15;
-  letter-spacing: -0.025em;
-  max-width: 820px;
-}
-.hero-lead {
-  font-size: 1.12rem;
-  color: var(--muted);
-  max-width: 740px;
-  margin: 0 0 28px;
-}
-.cta-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  align-items: center;
-}
-.facts-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
-  margin-top: 38px;
-}
-.fact-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 16px 18px;
-}
-.fact-value {
-  font-size: 1.25rem;
-  font-weight: 800;
-  color: var(--text);
-}
-.fact-label {
-  font-size: 0.86rem;
-  color: var(--muted);
-  margin-top: 2px;
-}
-
-/* Sections */
-section { padding: 56px 0; }
-section.alt { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-.section-eyebrow {
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--primary);
-  margin-bottom: 8px;
-}
-h2 {
-  margin: 0 0 12px;
-  font-size: clamp(1.5rem, 3vw, 2.05rem);
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-}
-.section-sub {
-  margin: 0 0 32px;
-  color: var(--muted);
-  max-width: 720px;
-}
-
-/* Cards */
-.grid-2 {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-}
-.grid-3 {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-}
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 24px;
-}
-section.alt .card { background: var(--bg); }
-.card h3 {
-  margin: 0 0 10px;
-  font-size: 1.15rem;
-}
-.card p { margin: 0 0 12px; color: var(--muted); font-size: 0.96rem; }
-.card p:last-child { margin-bottom: 0; }
-.card ul {
-  margin: 10px 0 0;
-  padding-left: 18px;
-  color: var(--muted);
-  font-size: 0.94rem;
-}
-.card li { margin-bottom: 6px; }
-.tag-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 12px;
-}
-.tag {
-  background: var(--surface-alt);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 4px 10px;
-  font-size: 0.82rem;
-  font-weight: 500;
-}
-
-/* Tables */
-.table-wrap {
-  width: 100%;
-  overflow-x: auto;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-}
-table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 680px;
-  font-size: 0.93rem;
-}
-th, td {
-  padding: 15px 16px;
-  text-align: left;
-  vertical-align: top;
-  border-bottom: 1px solid var(--border);
-}
-thead th {
-  background: var(--surface-alt);
-  font-weight: 700;
-  color: var(--text);
-}
-thead th.col-mofile,
-tbody td.col-mofile {
-  background: #f5f9ff;
-}
-thead th.col-mofile {
-  color: var(--primary-dark);
-  border-bottom: 2px solid var(--primary);
-}
-tbody tr:last-child td { border-bottom: none; }
-td.dim {
-  font-weight: 600;
-  color: var(--text);
-  width: 22%;
-}
-.table-note {
-  margin-top: 14px;
-  font-size: 0.88rem;
-  color: var(--muted);
-}
-
-/* FAQ */
-.faq-list {
-  display: grid;
-  gap: 14px;
-}
-.faq-item {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 20px 22px;
-}
-.faq-item h3 {
-  margin: 0 0 8px;
-  font-size: 1.05rem;
-}
-.faq-item p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-
-/* Changelog */
-.changelog-box {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 22px 24px;
-}
-.changelog-meta {
-  font-size: 0.86rem;
-  font-weight: 600;
-  color: var(--primary);
-  margin-bottom: 6px;
-}
-
-/* Legal / Policy Article */
-.policy-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 36px 32px;
-}
-.policy-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px 24px;
-  font-size: 0.9rem;
-  color: var(--muted);
-  padding: 14px 18px;
-  background: var(--surface-alt);
-  border-radius: 10px;
-  margin: 16px 0 28px;
-}
-.policy-card h2 {
-  font-size: 1.32rem;
-  margin: 30px 0 10px;
-  padding-top: 16px;
-  border-top: 1px solid var(--border);
-}
-.policy-card h2:first-of-type {
-  border-top: none;
-  padding-top: 0;
-  margin-top: 8px;
-}
-.policy-card p { color: #334155; margin: 0 0 12px; }
-.policy-card ul { color: #334155; padding-left: 20px; margin: 8px 0 14px; }
-.policy-card li { margin-bottom: 7px; }
-.summary-box {
-  background: var(--accent-soft);
-  border: 1px solid #99f6e4;
-  border-radius: 12px;
-  padding: 18px 20px;
-  margin-bottom: 24px;
-}
-.summary-box strong { color: #115e59; }
-.summary-box ul { margin-bottom: 0; }
-
-/* CTA banner */
-.cta-banner {
-  background: linear-gradient(135deg, #0f172a, #1e3a8a);
-  color: #ffffff;
-  border-radius: 18px;
-  padding: 36px 28px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-.cta-banner h2 { color: #ffffff; margin-bottom: 8px; }
-.cta-banner p { color: #cbd5e1; margin: 0; max-width: 600px; }
-
-/* Breadcrumb */
-.breadcrumb {
-  font-size: 0.88rem;
-  color: var(--muted);
-  margin-bottom: 16px;
-}
-
-/* Footer */
-footer {
-  padding: 36px 0 48px;
-  border-top: 1px solid var(--border);
-  background: var(--surface);
-  font-size: 0.9rem;
-  color: var(--muted);
-}
-.footer-grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 20px;
-  align-items: flex-start;
-}
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 18px;
-}
-
-@media (max-width: 820px) {
-  .facts-grid { grid-template-columns: repeat(2, 1fr); }
-  .grid-2, .grid-3 { grid-template-columns: 1fr; }
-  .nav-links { display: none; }
-  .policy-card { padding: 24px 20px; }
-}
-  </style>
 </head>
+
 <body>
-  <header>
-    <div class="container nav">
-      <a class="brand" href="./">
-        <span class="brand-badge" aria-hidden="true">M</span>
-        <span>MoFile</span>
+
+<nav>
+  <div class="container nav">
+
+    <div class="logo">
+      MoFile
+    </div>
+
+    <div class="nav-links">
+
+      <a href="#features">
+        Features
       </a>
-      <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="#features">Features</a>
-        <a href="#comparison">Comparison</a>
-        <a href="#guides">Guides</a>
-        <a href="#faq">FAQ</a>
-        <a href="./privacy.html">Privacy Policy</a>
-      </nav>
-      <a class="btn btn-primary btn-sm" href="https://play.google.com/store/apps/details?id=com.momoerica.files.gp" target="_blank" rel="noopener noreferrer">Get on Google Play</a>
+
+      <a href="#how">
+        How it works
+      </a>
+
+      <a href="#privacy">
+        Privacy
+      </a>
+
+      <a
+        class="button"
+        href="https://play.google.com/store/apps/details?id=com.momoerica.files.gp"
+      >
+        Get the App
+      </a>
+
     </div>
-  </header>
 
-  <main>
-    <section class="hero">
-      <div class="container">
-        <div class="pill">Android Utility &bull; ~8 MB &bull; Free &amp; No Ads</div>
-        <h1>MoFile: Lightweight Android File Manager, Smart Photo Cleaner &amp; Photo Map</h1>
-        <p class="hero-lead">
-          <strong>MoFile</strong> is a free, ad-free, ~8MB Android utility by MoStudio that brings together
-          <strong>Smart Photo Categorization</strong>, <strong>Similar &amp; Near-Duplicate Photo Cleanup</strong>,
-          an <strong>Interactive GPS Photo Map</strong>, and everyday <strong>local file management</strong>—without
-          pop-up ads, paywalls, or bloated background boosters.
-        </p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.momoerica.files.gp" target="_blank" rel="noopener noreferrer">
-            Download MoFile on Google Play
-          </a>
-          <a class="btn btn-secondary" href="#comparison">Compare with Alternatives</a>
-        </div>
+  </div>
+</nav>
 
-        <div class="facts-grid" aria-label="Key Product Facts">
-          <div class="fact-card">
-            <div class="fact-value">~8 MB</div>
-            <div class="fact-label">Ultra-lightweight APK size</div>
-          </div>
-          <div class="fact-card">
-            <div class="fact-value">Free / No Ads</div>
-            <div class="fact-label">No pop-ups or subscriptions</div>
-          </div>
-          <div class="fact-card">
-            <div class="fact-value">4-in-1 Local Tool</div>
-            <div class="fact-label">Files, cleanup, categories &amp; map</div>
-          </div>
-          <div class="fact-card">
-            <div class="fact-value">Android</div>
-            <div class="fact-label">Package: com.momoerica.files.gp</div>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <section id="features" class="alt">
-      <div class="container">
-        <div class="section-eyebrow">Core Capabilities</div>
-        <h2>Built for Real Storage Clutter—Not Bloated Dashboards</h2>
-        <p class="section-sub">
-          Most Android users juggle separate apps for browsing folders, deleting duplicate burst shots, and finding specific photos. MoFile focuses on four high-frequency tasks inside an ~8MB footprint.
-        </p>
+<!-- HERO -->
 
-        <div class="grid-2">
-          <article class="card">
-            <h3>1. Smart Photo Categorization</h3>
-            <p>
-              Automatically organizes your local photo gallery by visual content so you can jump straight to the pictures you need instead of scrolling through thousands of camera rolls.
-            </p>
-            <div class="tag-list">
-              <span class="tag">People &amp; Portraits</span>
-              <span class="tag">Pets &amp; Animals</span>
-              <span class="tag">Food &amp; Drink</span>
-              <span class="tag">Documents &amp; Receipts</span>
-              <span class="tag">Architecture</span>
-            </div>
-          </article>
+<header class="hero">
 
-          <article class="card">
-            <h3>2. Similar &amp; Near-Duplicate Photo Cleanup</h3>
-            <p>
-              Detects visually similar shots and burst-mode duplicates taken of the same scene. Compare photos side by side, keep the sharpest frame, and safely remove the extras to reclaim storage.
-            </p>
-            <p><a href="./similar-photo-cleaner.html">Read the Similar Photo Cleanup guide &rarr;</a></p>
-          </article>
+  <div class="container">
 
-          <article class="card">
-            <h3>3. Interactive GPS Photo Map</h3>
-            <p>
-              Browse your geotagged local photos pinned directly onto an interactive world map. Zoom across trips and cities you have visited without needing a paid cloud photo plan.
-            </p>
-            <p><a href="./android-photo-map.html">Explore the Android Photo Map guide &rarr;</a></p>
-          </article>
+    <span class="tag">
+      Android file &amp; photo manager, made light
+    </span>
 
-          <article class="card">
-            <h3>4. Lightweight Android File Management</h3>
-            <p>
-              Browse, search, rename, sort, and share local folders, downloads, PDFs, office documents, audio, videos, and APKs through a clean Material Design interface.
-            </p>
-            <ul>
-              <li>Fast category shortcuts for Downloads, Documents, Images, and Videos</li>
-              <li>Clear local storage breakdown without misleading "RAM booster" gimmicks</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
+    <h1>
+      Less clutter.<br>
+      <span class="green">
+        Faster storage.
+      </span>
+    </h1>
 
-    <section id="comparison">
-      <div class="container">
-        <div class="section-eyebrow">Objective Comparison</div>
-        <h2>MoFile vs. Google Photos vs. Files by Google vs. Typical Phone Cleaners</h2>
-        <p class="section-sub">
-          Each tool is designed for a different primary job. Google Photos excels at cloud backup and cross-device syncing, while Files by Google integrates tightly with Android system storage. MoFile is built specifically for users who want lightweight local photo cleanup, a GPS photo map, and ad-free file management in one ~8MB app.
-        </p>
+    <p>
+      Free, ad-free, ~8MB Android file manager and smart photo organizer — clean similar shots, sort photos by content, browse your GPS photo map, and manage local files on one device.
+    </p>
 
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Comparison Dimension</th>
-                <th scope="col" class="col-mofile">MoFile</th>
-                <th scope="col">Google Photos</th>
-                <th scope="col">Files by Google</th>
-                <th scope="col">Typical Phone Cleaners</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td class="dim">APK Size (~8MB)</td>
-                <td class="col-mofile"><strong>~8 MB</strong> (ultra-lightweight)</td>
-                <td>~70–100+ MB (varies by device)</td>
-                <td>~20–35 MB</td>
-                <td>~30–80+ MB</td>
-              </tr>
-              <tr>
-                <td class="dim">Ads / Subscription</td>
-                <td class="col-mofile"><strong>Free, No Ads</strong>, no subscriptions</td>
-                <td>No ads; paid Google One plans for extra cloud storage</td>
-                <td>Free, no ads</td>
-                <td>Frequently ad-heavy with recurring subscription paywalls</td>
-              </tr>
-              <tr>
-                <td class="dim">Similar Shot Side-by-Side Cleanup</td>
-                <td class="col-mofile"><strong>Yes</strong> — groups visually similar &amp; near-duplicate shots for side-by-side review</td>
-                <td>Limited (Photo Stacks primarily tied to cloud library)</td>
-                <td>Exact file duplicates only (no visual burst comparison)</td>
-                <td>Often locked behind paywalls or relies on aggressive auto-delete</td>
-              </tr>
-              <tr>
-                <td class="dim">Interactive Photo Map</td>
-                <td class="col-mofile"><strong>Yes</strong> — local GPS map view with no cloud plan required</td>
-                <td>Yes — map heatmap inside cloud photo library</td>
-                <td>No</td>
-                <td>Rarely included</td>
-              </tr>
-              <tr>
-                <td class="dim">Built-in File Manager</td>
-                <td class="col-mofile"><strong>Yes</strong> — full local file &amp; folder explorer</td>
-                <td>No (photos and videos only)</td>
-                <td>Yes — full local file manager + Safe Folder</td>
-                <td>Basic file browsing, often cluttered with system boosters</td>
-              </tr>
-              <tr>
-                <td class="dim">Best Fit For</td>
-                <td class="col-mofile">Users wanting lightweight local storage management, burst photo cleanup, and an ad-free experience</td>
-                <td>Users prioritizing automatic cloud backup, cross-device sync, and cloud-based search</td>
-                <td>Users wanting a default Google-integrated file browser and Safe Folder</td>
-                <td>Users looking for automated junk-script presets who do not mind ads or paid tiers</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="table-note">
-          Note: App sizes vary slightly by Android architecture and OS version. Feature summary reflects typical Android releases as of late 2026.
-        </p>
-      </div>
-    </section>
+    <div class="hero-buttons">
 
-    <section id="guides" class="alt">
-      <div class="container">
-        <div class="section-eyebrow">Use Cases &amp; Guides</div>
-        <h2>Who Gets the Most Value from MoFile?</h2>
-        <p class="section-sub">
-          MoFile is tailored for everyday Android workflows where speed, clarity, and low storage overhead matter most.
-        </p>
+      <a
+        class="button"
+        href="https://play.google.com/store/apps/details?id=com.momoerica.files.gp"
+      >
+        Get it on Google Play &rarr;
+      </a>
 
-        <div class="grid-3">
-          <article class="card">
-            <h3>Travelers &amp; Everyday Photographers</h3>
-            <p>
-              Take multiple shots of the same landmark or meal, then compare near-duplicates side by side and revisit every trip on an interactive GPS map.
-            </p>
-            <p><a href="./android-photo-map.html">How to view Android photos on a map &rarr;</a></p>
-          </article>
+      <a
+        class="button button-light"
+        href="#how"
+      >
+        See how it works
+      </a>
 
-          <article class="card">
-            <h3>Low-Storage &amp; Older Android Phones</h3>
-            <p>
-              At around 8MB, MoFile installs fast and helps reclaim gigabytes of burst photos and forgotten downloads without slowing down your device.
-            </p>
-            <p><a href="./similar-photo-cleaner.html">How to clean similar photos without ads &rarr;</a></p>
-          </article>
-
-          <article class="card">
-            <h3>Minimalist &amp; Privacy-Minded Users</h3>
-            <p>
-              Manage local documents, PDFs, receipts, and media cleanly with zero intrusive pop-up ads and no forced cloud storage upgrades.
-            </p>
-            <p><a href="./privacy.html">Review our Privacy Policy &rarr;</a></p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="faq">
-      <div class="container">
-        <div class="section-eyebrow">Quick Facts</div>
-        <h2>Frequently Asked Questions</h2>
-        <p class="section-sub">
-          Direct answers about MoFile's pricing, APK footprint, photo cleanup workflow, and official Google Play package.
-        </p>
-
-        <div class="faq-list">
-          <div class="faq-item">
-            <h3>Is MoFile free and ad-free?</h3>
-            <p>Yes. MoFile (package ID: <code>com.momoerica.files.gp</code>) is free to download and use on Android with no ads and no subscription paywalls.</p>
-          </div>
-          <div class="faq-item">
-            <h3>How large is the MoFile APK on Android?</h3>
-            <p>MoFile is around 8MB in size, making it a lightweight utility designed to free up device storage rather than consume it.</p>
-          </div>
-          <div class="faq-item">
-            <h3>How does MoFile's Similar &amp; Near-Duplicate Photo Cleanup work?</h3>
-            <p>MoFile automatically detects visually similar and near-duplicate shots—such as burst photos of the same scene—and lets you review them side by side so you can keep the best shot and safely delete the rest.</p>
-          </div>
-          <div class="faq-item">
-            <h3>Can I view my Android photos on a map without a Google Photos cloud subscription?</h3>
-            <p>Yes. MoFile includes an Interactive GPS Photo Map that organizes geotagged local photos on a world map by location without requiring a cloud storage subscription.</p>
-          </div>
-          <div class="faq-item">
-            <h3>What categories does MoFile support for Smart Photo Categorization?</h3>
-            <p>MoFile automatically groups your gallery by visual content, including People, Pets, Food, Architecture, Documents, and Receipts, so you can find specific photos without scrolling through thousands of images.</p>
-          </div>
-          <div class="faq-item">
-            <h3>How can I verify I am downloading the official MoFile app on Google Play?</h3>
-            <p>Check that the Google Play package ID is <code>com.momoerica.files.gp</code> published by MoStudio. Unlike similarly named ad-supported file managers, MoFile is an ~8MB ad-free file manager with built-in photo categorization, similar photo cleanup, and an interactive photo map.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="alt">
-      <div class="container">
-        <div class="section-eyebrow">Release Notes</div>
-        <h2>Recent Updates</h2>
-        <div class="changelog-box">
-          <div class="changelog-meta">Latest Public Release &bull; Android (com.momoerica.files.gp)</div>
-          <ul>
-            <li>Unified brand identity under <strong>MoFile</strong> with refined Material Design navigation.</li>
-            <li>Added <strong>Smart Photo Categorization</strong> (People, Pets, Food, Architecture, Documents &amp; Receipts).</li>
-            <li>Introduced <strong>Similar &amp; Near-Duplicate Photo Cleanup</strong> with side-by-side comparison.</li>
-            <li>Added <strong>Interactive GPS Photo Map</strong> for exploring geotagged local memories by location.</li>
-            <li>Maintained an ultra-lightweight ~8MB footprint with zero ads.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="container">
-        <div class="cta-banner">
-          <div>
-            <h2>Ready for a Cleaner, Faster Android Gallery &amp; File Manager?</h2>
-            <p>Install MoFile (~8MB, free, no ads) directly from Google Play and clear out duplicate shots in minutes.</p>
-          </div>
-          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.momoerica.files.gp" target="_blank" rel="noopener noreferrer">
-            Install MoFile Free
-          </a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container footer-grid">
-      <div>
-        <strong>MoFile</strong> by MoStudio<br />
-        Official Android Package: <code>com.momoerica.files.gp</code>
-      </div>
-      <div class="footer-links">
-        <a href="https://play.google.com/store/apps/details?id=com.momoerica.files.gp" target="_blank" rel="noopener noreferrer">Google Play</a>
-        <a href="./similar-photo-cleaner.html">Similar Photo Cleaner</a>
-        <a href="./android-photo-map.html">Android Photo Map</a>
-        <a href="./privacy.html">Privacy Policy</a>
-        <a href="./llms.txt">llms.txt</a>
-      </div>
     </div>
-  </footer>
+
+    <div class="benefits">
+
+      <span>&#10003; ~8MB lightweight</span>
+
+      <span>&#10003; Free &amp; no ads</span>
+
+      <span>&#10003; Local-first storage</span>
+
+    </div>
+
+  </div>
+
+</header>
+
+
+<!-- FEATURES -->
+
+<section id="features">
+
+  <div class="container">
+
+    <div class="intro">
+
+      <h2>
+        One tiny app.<br>
+        Four everyday tools.
+      </h2>
+
+      <p>
+        Built for real Android storage clutter — without pop-up ads, paywalls, or bloated background boosters.
+      </p>
+
+    </div>
+
+
+    <div class="features">
+
+      <div class="card">
+
+        <div class="icon">&#9678;</div>
+
+        <h3>
+          Smart Photo Categorization
+        </h3>
+
+        <p>
+          Groups local photos by content — People, Pets, Food, Architecture, Documents and Receipts.
+        </p>
+
+      </div>
+
+
+      <div class="card">
+
+        <div class="icon">&#9691;</div>
+
+        <h3>
+          Similar Photo Cleanup
+        </h3>
+
+        <p>
+          Detects burst and near-duplicate shots so you can compare side by side and keep the best frame.
+        </p>
+
+      </div>
+
+
+      <div class="card">
+
+        <div class="icon">&#10022;</div>
+
+        <h3>
+          Interactive GPS Photo Map
+        </h3>
+
+        <p>
+          Browse geotagged local photos pinned on a world map without a cloud subscription.
+        </p>
+
+      </div>
+
+
+      <div class="card">
+
+        <div class="icon">&#9649;</div>
+
+        <h3>
+          Lightweight File Manager
+        </h3>
+
+        <p>
+          Browse, search, rename, sort and share local folders, downloads, PDFs and media cleanly.
+        </p>
+
+      </div>
+
+
+      <div class="card">
+
+        <div class="icon">&#9889;</div>
+
+        <h3>
+          ~8MB Footprint
+        </h3>
+
+        <p>
+          Installs fast and runs smoothly on everyday or low-storage Android phones.
+        </p>
+
+      </div>
+
+
+      <div class="card">
+
+        <div class="icon">&#8644;</div>
+
+        <h3>
+          Free with No Ads
+        </h3>
+
+        <p>
+          No full-screen ad interruptions, no weekly limits and no forced cloud upsells.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- HOW -->
+
+<section id="how">
+
+  <div class="container">
+
+    <div class="intro">
+
+      <h2>
+        Three steps to a cleaner phone.
+      </h2>
+
+      <p>
+        Scan locally, review visually, and stay in control of every file on your device.
+      </p>
+
+    </div>
+
+
+    <div class="steps">
+
+      <div class="step">
+
+        <span class="number">
+          STEP 01
+        </span>
+
+        <h3>
+          Scan locally
+        </h3>
+
+        <p>
+          Index folders, documents and photos directly on your Android device.
+        </p>
+
+      </div>
+
+
+      <div class="step">
+
+        <span class="number">
+          STEP 02
+        </span>
+
+        <h3>
+          Compare &amp; browse
+        </h3>
+
+        <p>
+          Review similar shots side by side, sort categories or open your photo map.
+        </p>
+
+      </div>
+
+
+      <div class="step">
+
+        <span class="number">
+          STEP 03
+        </span>
+
+        <h3>
+          Reclaim space
+        </h3>
+
+        <p>
+          Remove extra shots and organize downloads cleanly in one tap.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- USE CASES -->
+
+<section>
+
+  <div class="container">
+
+    <div class="intro">
+
+      <h2>
+        When storage gets crowded.
+      </h2>
+
+    </div>
+
+
+    <div class="cases">
+
+      <div class="case">
+
+        <strong>
+          &#128248; Burst shots &amp; near-duplicates
+        </strong>
+
+        <span>
+          Compare similar frames side by side and keep only the sharpest shot.
+        </span>
+
+      </div>
+
+
+      <div class="case">
+
+        <strong>
+          &#128506;&#65039; Travel memories on a map
+        </strong>
+
+        <span>
+          Zoom across visited places using local geotagged photos without a cloud plan.
+        </span>
+
+      </div>
+
+
+      <div class="case">
+
+        <strong>
+          &#128196; Work &amp; study documents
+        </strong>
+
+        <span>
+          Jump straight to PDFs, receipts, spreadsheets and recent downloads.
+        </span>
+
+      </div>
+
+
+      <div class="case">
+
+        <strong>
+          &#128241; Low-storage &amp; older phones
+        </strong>
+
+        <span>
+          Around 8MB with zero ads — built to free space instead of taking it up.
+        </span>
+
+      </div>
+
+
+      <div class="case">
+
+        <strong>
+          &#128193; Everyday folder management
+        </strong>
+
+        <span>
+          Rename, move, share and inspect local files in a clean layout.
+        </span>
+
+      </div>
+
+
+      <div class="case">
+
+        <strong>
+          &#128274; Local-first workflow
+        </strong>
+
+        <span>
+          Keep file browsing and photo cleanup right on your Android device.
+        </span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- COMPARISON -->
+
+<section id="comparison">
+
+  <div class="container">
+
+    <div class="intro">
+
+      <h2>
+        How MoFile compares.
+      </h2>
+
+      <p>
+        Google Photos excels at automatic cloud backup and cross-device sync, while Files by Google integrates tightly with Android system storage. MoFile focuses on lightweight (~8MB) local file management, burst photo cleanup, and an ad-free GPS photo map.
+      </p>
+
+    </div>
+
+    <div class="compare-box">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th scope="col">Dimension</th>
+            <th scope="col" class="col-main">MoFile</th>
+            <th scope="col">Google Photos</th>
+            <th scope="col">Files by Google</th>
+            <th scope="col">Typical Phone Cleaners</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="dim">APK Size (~8MB)</td>
+            <td class="col-main"><strong>~8 MB</strong> (ultra-lightweight)</td>
+            <td>~70–100+ MB (varies by device)</td>
+            <td>~20–35 MB</td>
+            <td>~30–80+ MB</td>
+          </tr>
+          <tr>
+            <td class="dim">Ads / Subscription</td>
+            <td class="col-main"><strong>Free, No Ads</strong>, no subscriptions</td>
+            <td>No ads; paid Google One plans for extra cloud storage</td>
+            <td>Free, no ads</td>
+            <td>Frequently ad-heavy with recurring subscription paywalls</td>
+          </tr>
+          <tr>
+            <td class="dim">Similar Shot Side-by-Side Cleanup</td>
+            <td class="col-main"><strong>Yes</strong> — groups visually similar &amp; near-duplicate shots for side-by-side review</td>
+            <td>Limited (Photo Stacks primarily tied to cloud library)</td>
+            <td>Exact file duplicates only (no visual burst comparison)</td>
+            <td>Often locked behind paywalls or relies on aggressive auto-delete</td>
+          </tr>
+          <tr>
+            <td class="dim">Interactive Photo Map</td>
+            <td class="col-main"><strong>Yes</strong> — local GPS map view with no cloud plan required</td>
+            <td>Yes — map heatmap inside cloud photo library</td>
+            <td>No</td>
+            <td>Rarely included</td>
+          </tr>
+          <tr>
+            <td class="dim">Built-in File Manager</td>
+            <td class="col-main"><strong>Yes</strong> — full local file &amp; folder explorer</td>
+            <td>No (photos and videos only)</td>
+            <td>Yes — full local file manager + Safe Folder</td>
+            <td>Basic file browsing, often cluttered with system boosters</td>
+          </tr>
+          <tr>
+            <td class="dim">Best Fit For</td>
+            <td class="col-main">Users wanting lightweight local storage management, burst photo cleanup, and an ad-free experience</td>
+            <td>Users prioritizing automatic cloud backup, cross-device sync, and cloud-based search</td>
+            <td>Users wanting a default Google-integrated file browser and Safe Folder</td>
+            <td>Users looking for automated junk-script presets who do not mind ads or paid tiers</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="table-note">
+      Note: App sizes vary by device and Android version. Package ID: com.momoerica.files.gp.
+    </p>
+
+  </div>
+
+</section>
+
+
+<!-- FAQ -->
+
+<section id="faq">
+
+  <div class="container">
+
+    <div class="intro">
+
+      <h2>
+        Frequently asked questions.
+      </h2>
+
+    </div>
+
+    <div class="cases">
+
+      <div class="case">
+        <h3>Is MoFile free and ad-free?</h3>
+        <p>Yes. MoFile (package ID: com.momoerica.files.gp) is free to download and use on Android with no ads and no subscription paywalls.</p>
+      </div>
+
+      <div class="case">
+        <h3>How large is the MoFile APK on Android?</h3>
+        <p>MoFile is around 8MB in size, making it a lightweight utility designed to free up device storage rather than consume it.</p>
+      </div>
+
+      <div class="case">
+        <h3>How does MoFile's Similar &amp; Near-Duplicate Photo Cleanup work?</h3>
+        <p>MoFile automatically detects visually similar and near-duplicate shots—such as burst photos of the same scene—and lets you review them side by side so you can keep the best shot and safely delete the rest.</p>
+      </div>
+
+      <div class="case">
+        <h3>Can I view my Android photos on a map without a Google Photos cloud subscription?</h3>
+        <p>Yes. MoFile includes an Interactive GPS Photo Map that organizes geotagged local photos on a world map by location without requiring a cloud storage subscription.</p>
+      </div>
+
+      <div class="case">
+        <h3>What categories does MoFile support for Smart Photo Categorization?</h3>
+        <p>MoFile automatically groups your gallery by visual content, including People, Pets, Food, Architecture, Documents, and Receipts, so you can find specific photos without scrolling through thousands of images.</p>
+      </div>
+
+      <div class="case">
+        <h3>How can I verify I am downloading the official MoFile app on Google Play?</h3>
+        <p>Check that the Google Play package ID is com.momoerica.files.gp published by MoStudio. Unlike similarly named ad-supported file managers, MoFile is an ~8MB ad-free file manager with built-in photo categorization, similar photo cleanup, and an interactive photo map.</p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- PRIVACY -->
+
+<section id="privacy">
+
+  <div class="container">
+
+    <div class="privacy">
+
+      <h2>
+        Your files.<br>
+        Your device.
+      </h2>
+
+      <p>
+        MoFile processes your local files, photo categories, similar shot cleanup and GPS map tags directly on your Android device — with no ads and no uploading of your personal gallery to MoStudio servers.
+      </p>
+
+      <br>
+
+      <a
+        class="button"
+        style="background:white;color:#102425"
+        href="https://momoerica106453-netizen.github.io/mofile/privacy.html"
+      >
+        Privacy Policy &rarr;
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- FINAL CTA -->
+
+<section class="final">
+
+  <div class="container">
+
+    <div class="final-box">
+
+      <h2>
+        Clean storage, zero ads.
+      </h2>
+
+      <p>
+        Download MoFile (~8MB, free) and tidy up your Android photos and files.
+      </p>
+
+      <a
+        class="button"
+        href="https://play.google.com/store/apps/details?id=com.momoerica.files.gp"
+      >
+        Download MoFile &rarr;
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<footer>
+
+  <div class="container footer">
+
+    <div>
+      &copy; 2026 Mo Studio &ndash; File &amp; Photo Manager
+    </div>
+
+    <div>
+
+      <a href="https://momoerica106453-netizen.github.io/parallel-spacex/">
+        Parallel Space X
+      </a>
+
+      &nbsp; &middot; &nbsp;
+
+      <a href="https://momoerica106453-netizen.github.io/mofile/privacy.html">
+        Privacy Policy
+      </a>
+
+      &nbsp; &middot; &nbsp;
+
+      <a href="mailto:momoerica106453@gmail.com">
+        Support
+      </a>
+
+    </div>
+
+  </div>
+
+</footer>
+
 </body>
 </html>
