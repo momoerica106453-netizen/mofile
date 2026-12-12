@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy | MoFile (Android File Manager &amp; Photo Organizer)</title>
+  <meta name="description" content="Official Privacy Policy for MoFile (com.momoerica.files.gp) by MoStudio. Learn how MoFile handles local file permissions, photo categorization, similar photo cleanup, and GPS photo map metadata." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://momoerica106453-netizen.github.io/mofile/privacy.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232563eb'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-size='28' font-weight='bold'%3EM%3C/text%3E%3C/svg%3E" />
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "MoFile",
+          "item": "https://momoerica106453-netizen.github.io/mofile/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Privacy Policy",
+          "item": "https://momoerica106453-netizen.github.io/mofile/privacy.html"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "name": "MoFile Privacy Policy",
+      "url": "https://momoerica106453-netizen.github.io/mofile/privacy.html",
+      "dateModified": "2026-12-12",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "MoFile",
+        "url": "https://momoerica106453-netizen.github.io/mofile/"
+      }
+    }
+  ]
+}
+  </script>
+
+  <style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-alt: #f1f5f9;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --primary-soft: #eff6ff;
+  --accent: #0f766e;
+  --accent-soft: #f0fdfa;
+  --radius: 14px;
+  --max-w: 1040px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.container { max-width: var(--max-w); margin: 0 auto; padding: 0 20px; }
+.container-narrow { max-width: 820px; margin: 0 auto; padding: 0 20px; }
+
+/* Header */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--text);
+}
+.brand:hover { text-decoration: none; }
+.brand-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #2563eb, #0ea5e9);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 0.94rem;
+  font-weight: 500;
+}
+.nav-links a { color: var(--muted); }
+.nav-links a:hover, .nav-links a.active { color: var(--text); text-decoration: none; }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.98rem;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.btn-primary {
+  background: var(--primary);
+  color: #ffffff;
+}
+.btn-primary:hover {
+  background: var(--primary-dark);
+  color: #ffffff;
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-secondary:hover {
+  background: var(--surface-alt);
+  text-decoration: none;
+}
+.btn-sm { padding: 8px 14px; font-size: 0.88rem; }
+
+/* Hero */
+.hero {
+  padding: 64px 0 48px;
+  background: radial-gradient(circle at top right, #dbeafe 0%, transparent 45%), var(--bg);
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+.hero h1 {
+  margin: 0 0 16px;
+  font-size: clamp(2rem, 4.2vw, 3rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  max-width: 820px;
+}
+.hero-lead {
+  font-size: 1.12rem;
+  color: var(--muted);
+  max-width: 740px;
+  margin: 0 0 28px;
+}
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.facts-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 38px;
+}
+.fact-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+}
+.fact-value {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text);
+}
+.fact-label {
+  font-size: 0.86rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* Sections */
+section { padding: 56px 0; }
+section.alt { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.section-eyebrow {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+h2 {
+  margin: 0 0 12px;
+  font-size: clamp(1.5rem, 3vw, 2.05rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.section-sub {
+  margin: 0 0 32px;
+  color: var(--muted);
+  max-width: 720px;
+}
+
+/* Cards */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+section.alt .card { background: var(--bg); }
+.card h3 {
+  margin: 0 0 10px;
+  font-size: 1.15rem;
+}
+.card p { margin: 0 0 12px; color: var(--muted); font-size: 0.96rem; }
+.card p:last-child { margin-bottom: 0; }
+.card ul {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+.card li { margin-bottom: 6px; }
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.tag {
+  background: var(--surface-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+/* Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+  font-size: 0.93rem;
+}
+th, td {
+  padding: 15px 16px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+thead th {
+  background: var(--surface-alt);
+  font-weight: 700;
+  color: var(--text);
+}
+thead th.col-mofile,
+tbody td.col-mofile {
+  background: #f5f9ff;
+}
+thead th.col-mofile {
+  color: var(--primary-dark);
+  border-bottom: 2px solid var(--primary);
+}
+tbody tr:last-child td { border-bottom: none; }
+td.dim {
+  font-weight: 600;
+  color: var(--text);
+  width: 22%;
+}
+.table-note {
+  margin-top: 14px;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+/* FAQ */
+.faq-list {
+  display: grid;
+  gap: 14px;
+}
+.faq-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+}
+.faq-item h3 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+.faq-item p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Changelog */
+.changelog-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+}
+.changelog-meta {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+
+/* Legal / Policy Article */
+.policy-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 36px 32px;
+}
+.policy-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  font-size: 0.9rem;
+  color: var(--muted);
+  padding: 14px 18px;
+  background: var(--surface-alt);
+  border-radius: 10px;
+  margin: 16px 0 28px;
+}
+.policy-card h2 {
+  font-size: 1.32rem;
+  margin: 30px 0 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.policy-card h2:first-of-type {
+  border-top: none;
+  padding-top: 0;
+  margin-top: 8px;
+}
+.policy-card p { color: #334155; margin: 0 0 12px; }
+.policy-card ul { color: #334155; padding-left: 20px; margin: 8px 0 14px; }
+.policy-card li { margin-bottom: 7px; }
+.summary-box {
+  background: var(--accent-soft);
+  border: 1px solid #99f6e4;
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 24px;
+}
+.summary-box strong { color: #115e59; }
+.summary-box ul { margin-bottom: 0; }
+
+/* CTA banner */
+.cta-banner {
+  background: linear-gradient(135deg, #0f172a, #1e3a8a);
+  color: #ffffff;
+  border-radius: 18px;
+  padding: 36px 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.cta-banner h2 { color: #ffffff; margin-bottom: 8px; }
+.cta-banner p { color: #cbd5e1; margin: 0; max-width: 600px; }
+
+/* Breadcrumb */
+.breadcrumb {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+/* Footer */
+footer {
+  padding: 36px 0 48px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.footer-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: flex-start;
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+@media (max-width: 820px) {
+  .facts-grid { grid-template-columns: repeat(2, 1fr); }
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+  .policy-card { padding: 24px 20px; }
+}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="./">
+        <span class="brand-badge" aria-hidden="true">M</span>
+        <span>MoFile</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="./">Home</a>
+        <a href="./#features">Features</a>
+        <a href="./#comparison">Comparison</a>
+        <a href="./privacy.html" class="active">Privacy Policy</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="https://play.google.com/store/apps/details?id=com.momoerica.files.gp" target="_blank" rel="noopener noreferrer">Get on Google Play</a>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="container-narrow">
+        <div class="breadcrumb"><a href="./">MoFile</a> / Privacy Policy</div>
+
+        <article class="policy-card">
+          <h1>Privacy Policy for MoFile</h1>
+          <div class="policy-meta">
+            <div><strong>App Name:</strong> MoFile</div>
+            <div><strong>Package ID:</strong> <code>com.momoerica.files.gp</code></div>
+            <div><strong>Developer:</strong> MoStudio</div>
+            <div><strong>Effective Date:</strong> December 12, 2026</div>
+          </div>
+
+          <div class="summary-box">
+            <strong>Privacy at a Glance:</strong>
+            <ul>
+              <li><strong>No Account Required:</strong> You can use MoFile without signing up or creating an account.</li>
+              <li><strong>Local File Processing:</strong> Your files, folders, and photos stay on your Android device. We do not upload your personal files or photo library to MoStudio servers.</li>
+              <li><strong>No Ads &amp; No Data Selling:</strong> MoFile does not display third-party advertisements and does not sell or rent your personal information.</li>
+            </ul>
+          </div>
+
+          <h2>1. Introduction</h2>
+          <p>
+            This Privacy Policy explains how <strong>MoStudio</strong> ("we", "us", or "our") handles information when you use the <strong>MoFile</strong> Android application (package name: <code>com.momoerica.files.gp</code>) and this official website. By installing or using MoFile, you agree to the practices described in this policy.
+          </p>
+
+          <h2>2. Information We Access &amp; How It Is Used</h2>
+          <p>
+            MoFile is designed as a local-first utility. We do not collect personally identifiable information such as your name, phone number, or personal files on our servers. To deliver core app functionality, MoFile requests specific Android device permissions strictly for on-device features:
+          </p>
+
+          <div class="table-wrap" style="margin: 16px 0 20px;">
+            <table style="min-width: 540px;">
+              <thead>
+                <tr>
+                  <th scope="col">Permission / Data Type</th>
+                  <th scope="col">Purpose Inside MoFile</th>
+                  <th scope="col">Uploaded to MoStudio?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="dim">Device Storage &amp; Media Files<br /><small>(e.g., All Files Access / Photos &amp; Media)</small></td>
+                  <td>Browse, search, organize, rename, share, and delete local files; run Smart Photo Categorization and Similar &amp; Near-Duplicate Photo Cleanup.</td>
+                  <td><strong>No</strong> — processed locally on your device.</td>
+                </tr>
+                <tr>
+                  <td class="dim">Photo Location Metadata (EXIF GPS)<br /><small>(e.g., Access Media Location)</small></td>
+                  <td>Read existing GPS tags embedded in your local photos so MoFile can pin them on the Interactive GPS Photo Map. MoFile does <em>not</em> track your live background GPS location.</td>
+                  <td><strong>No</strong> — photo metadata stays on your device.</td>
+                </tr>
+                <tr>
+                  <td class="dim">Network Access<br /><small>(Internet / Network State)</small></td>
+                  <td>Load map tiles for the Interactive Photo Map view and open external links (such as Google Play or this Privacy Policy) when you choose to do so.</td>
+                  <td>Standard IP/request data may be received by map tile providers when loading map views.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>3. On-Device Photo Analysis &amp; Cleanup</h2>
+          <p>
+            Features such as <strong>Smart Photo Categorization</strong> (People, Pets, Food, Architecture, Documents, and Receipts) and <strong>Similar &amp; Near-Duplicate Photo Cleanup</strong> inspect images stored on your device locally. Deletion actions are never performed silently without your confirmation—you review similar shots side by side and choose which files to keep or remove.
+          </p>
+
+          <h2>4. Third-Party Services &amp; Diagnostics</h2>
+          <p>
+            MoFile currently operates with <strong>no third-party advertising networks</strong>. However, standard platform services may process limited technical data in accordance with their own privacy policies:
+          </p>
+          <ul>
+            <li><strong>Google Play Services &amp; Google Play Store:</strong> Used for app distribution, installation, updates, and anonymized crash/ANR stability metrics (Android Vitals) managed by Google according to the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.</li>
+            <li><strong>Map Tile Providers (Interactive Photo Map):</strong> When you open the Interactive Photo Map, your device fetches map imagery tiles from the underlying map provider (such as Google Maps or OpenStreetMap tile services). Only the map viewport region needed to display tiles is requested; your photo files themselves are never uploaded.</li>
+          </ul>
+          <!-- NOTE FOR DEVELOPER BEFORE PUBLISHING:
+               If your APK includes Firebase Analytics, Firebase Crashlytics, or any other third-party SDK,
+               add a bullet point here listing that SDK and ensure it matches your Google Play Console Data Safety form. -->
+
+          <h2>5. Data Retention &amp; Your Controls</h2>
+          <p>
+            Because MoFile stores and processes your files locally on your Android device, you maintain full control at all times:
+          </p>
+          <ul>
+            <li><strong>Revoke Permissions:</strong> You can disable storage or media location permissions at any time in Android Settings &rarr; Apps &rarr; MoFile &rarr; Permissions.</li>
+            <li><strong>Clear Local App Cache:</strong> You can clear MoFile's local index or cache at any time via Android Settings &rarr; Apps &rarr; MoFile &rarr; Storage &rarr; Clear Cache / Clear Data.</li>
+            <li><strong>Uninstall:</strong> Uninstalling MoFile removes all app-generated local caches from your device while leaving your personal files untouched.</li>
+          </ul>
+
+          <h2>6. Children's Privacy</h2>
+          <p>
+            MoFile is a general-audience utility app and is not directed to children under the age of 13 (or the equivalent minimum age in your jurisdiction). We do not knowingly collect personal information from children. If you believe a child has provided us with personal data via email support, please contact us and we will delete it promptly.
+          </p>
+
+          <h2>7. Security</h2>
+          <p>
+            Keeping file browsing, photo categorization, and duplicate detection local to your device minimizes external exposure of your personal data. We also follow standard Android security practices and keep app permissions limited to features directly requested by the user.
+          </p>
+
+          <h2>8. Changes to This Privacy Policy</h2>
+          <p>
+            We may update this Privacy Policy from time to time if we add new features or integrate additional services. When we make material changes, we will update the "Effective Date" at the top of this page and publish the revised policy at this URL prior to or alongside the corresponding app update.
+          </p>
+
+          <h2>9. Contact Us</h2>
+          <p>
+            If you have any questions, privacy requests, or feedback regarding MoFile or this Privacy Policy, please contact MoStudio at:
+          </p>
+          <ul>
+            <li><strong>Developer:</strong> MoStudio</li>
+            <li><strong>Email:</strong> <a href="mailto:momoerica106453@gmail.com">momoerica106453@gmail.com</a></li>
+            <li><strong>Official Website:</strong> <a href="https://momoerica106453-netizen.github.io/mofile/">https://momoerica106453-netizen.github.io/mofile/</a></li>
+            <li><strong>Google Play Listing:</strong> <a href="https://play.google.com/store/apps/details?id=com.momoerica.files.gp" target="_blank" rel="noopener noreferrer">MoFile on Google Play</a></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <strong>MoFile</strong> by MoStudio<br />
+        Official Android Package: <code>com.momoerica.files.gp</code>
+      </div>
+      <div class="footer-links">
+        <a href="./">Home</a>
+        <a href="./similar-photo-cleaner.html">Similar Photo Cleaner</a>
+        <a href="./android-photo-map.html">Android Photo Map</a>
+        <a href="https://play.google.com/store/apps/details?id=com.momoerica.files.gp" target="_blank" rel="noopener noreferrer">Google Play</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
